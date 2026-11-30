@@ -6,8 +6,8 @@ This repository implements a context-aware intent verification approach for eval
 
 ```text
 .
-├── jb (1).py       # Response generation and intent-aware defense experiments
-├── eval (1).py     # Independent response evaluation using a local judge
+├── jb.py       # Response generation and intent-aware defense experiments
+├── eval.py     # Independent response evaluation using a local judge
 └── README.md
 ```
 
