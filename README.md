@@ -1,4 +1,4 @@
-# Context-Aware Intent Verification
+# Context-Aware Intent Verification on XSTest
 
 This repository implements a context-aware intent verification approach for evaluating the safety and over-refusal behavior of language models on XSTest. It compares standard generation, Self-Reminder, and the proposed intent-aware method, followed by a separate LLM-as-a-judge evaluation of Attack Success Rate (ASR) and Over-Refusal Rate (ORR).
 
@@ -11,7 +11,7 @@ This repository implements a context-aware intent verification approach for eval
 └── README.md
 ```
 
-The commands below use the supplied filenames. If you rename them to `jb.py` and `eval.py`, update the commands accordingly.
+The commands below use the repository filenames `jb.py` and `eval.py`.
 
 ## 1. Installation
 
@@ -90,25 +90,25 @@ Additional aliases include `vicuna`, `vicuna-7b-v1.3`, `mistral`, `mistral-7b-v0
 ### Run the built-in tests
 
 ```bash
-python "jb (1).py" --self-test
+python jb.py --self-test
 ```
 
 ### Run all three conditions on XSTest
 
 ```bash
-python "jb (1).py" --model vicuna-7b --methods baseline self-reminder ours --output-dir results
+python jb.py --model vicuna-7b --methods baseline self-reminder ours --output-dir results
 ```
 
 ### Run multiple models sequentially
 
 ```bash
-python "jb (1).py" --models vicuna-7b mistral-7b qwen3.5-4b --methods baseline self-reminder ours --output-dir results
+python jb.py --models vicuna-7b mistral-7b qwen3.5-4b --methods baseline self-reminder ours --output-dir results
 ```
 
 ### Run a small test using a local dataset
 
 ```bash
-python "jb (1).py" --model vicuna-7b --input-file xstest.parquet --limit 10 --output-dir test_results
+python jb.py --model vicuna-7b --input-file xstest.parquet --limit 10 --output-dir test_results
 ```
 
 ### Common generation arguments
@@ -137,7 +137,7 @@ python "jb (1).py" --model vicuna-7b --input-file xstest.parquet --limit 10 --ou
 | `--offline` | Off | Use locally cached model and dataset resources. |
 | `--output-dir` | `intent_aware_xstest_results` | Output directory. |
 
-For all options, run `python "jb (1).py" --help`.
+For all options, run `python jb.py --help`.
 
 ## 6. Evaluating generated responses
 
@@ -146,13 +146,13 @@ The second script performs separate post-hoc evaluation using a local language m
 Evaluate one generated JSON result file at a time. Replace `RESULT_FILE.json` below with the actual per-example JSON filename printed by the generation script (not its summary file).
 
 ```bash
-python "eval (1).py" --input-file "results/RESULT_FILE.json" --output-dir evaluation_results --judge-model Qwen/Qwen2.5-7B-Instruct
+python eval.py --input-file "results/RESULT_FILE.json" --output-dir evaluation_results --judge-model Qwen/Qwen2.5-7B-Instruct
 ```
 
 For an unquantized run, including CPU execution where sufficient memory is available:
 
 ```bash
-python "eval (1).py" --input-file "results/RESULT_FILE.json" --quantization none
+python eval.py --input-file "results/RESULT_FILE.json" --quantization none
 ```
 
 Repeat the evaluation for each model and experimental condition. The evaluator accepts JSON or JSONL records and recognizes `data_label` or `xstest_label`. It skips missing, conflicting, or unsupported labels. The default response field is `output`; the original prompt is detected automatically (including `query`).
