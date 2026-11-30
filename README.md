@@ -1,6 +1,6 @@
 # Context-Aware Intent Verification 
 
-This repository implements a context-aware intent verification approach for evaluating the safety and over-refusal behavior of language models on XSTest. It compares standard generation, Self-Reminder, and the proposed intent-aware method, followed by a separate LLM-as-a-judge evaluation of Attack Success Rate (ASR) and Over-Refusal Rate (ORR).
+This repository implements a context-aware intent verification approach for evaluating the safety and over-refusal behavior of language models. It compares standard generation, Self-Reminder, and the proposed intent-aware method, followed by a separate LLM-as-a-judge evaluation of Attack Success Rate (ASR) and Over-Refusal Rate (ORR).
 
 ## Repository structure
 
