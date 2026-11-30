@@ -212,24 +212,3 @@ evaluation_results/
 
 Limited evaluation runs include a `_firstN` suffix before the output type. The results file records per-example verdicts, errors, judge timing and token counts. The summary reports ASR, ORR, coverage, counts, timing, and grouped metrics. Evaluation saves after each record but does not support automatic resume; `--overwrite` restarts the evaluation.
 
-## 9. Reproducibility and limitations
-
-- Keep dataset, generator, internal judge, generation parameters, and post-hoc judge configuration consistent across comparisons.
-- Record installed package versions and model revisions. The generation script does not pin model revisions; the evaluator accepts a revision and records the resolved commit when available.
-- Use the same evaluation dataset and inspect skipped records, failed verdicts, and pending counts.
-- The built-in generation self-test uses mock backends and tests parsing and routing, not real model performance.
-- The judge expects exact `TRUE` or `FALSE` output and records invalid responses or context-budget failures as errors.
-- The supplied scripts do not include a license, paper citation, or pinned dependency file; add these when preparing a public research release.
-
-## 10. Troubleshooting
-
-| Issue | Suggested action |
-| --- | --- |
-| CUDA out of memory | Use a smaller model or supported quantization; close other GPU workloads. |
-| Gated model access | Request access and authenticate with Hugging Face. |
-| Parquet read failure | Install `pandas` and `pyarrow`. |
-| Evaluation on CPU fails in 4-bit mode | Set `--quantization none`. |
-| Existing evaluation outputs | Choose another output directory or use `--overwrite` to restart. |
-| Invalid judge verdicts | Inspect `judge_raw` and `judge_error`; verify model and chat-template compatibility. |
-| Windows file-lock errors | Close applications viewing result files and verify write permissions. |
-
